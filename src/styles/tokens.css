@@ -1,0 +1,45 @@
+:root {
+  --bg-page: #141415;
+  --text-primary: #fafcf7;
+  --text-muted: #83989a;
+  --accent-red: #d3202d;
+  --accent-yellow: #f4d415;
+  --btn-primary: #ff0000;
+  --btn-primary-hover: #d3202d;
+
+  --gradient-brand: linear-gradient(
+    90deg,
+    #d3202d 0%,
+    #ff6600 35%,
+    #ffcc00 70%,
+    #f4d415 100%
+  );
+
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-body: "Times New Roman", Times, serif;
+
+  --max-content: 1200px;
+  --gutter-mobile: 24px;
+  --gutter-desktop: 56px;
+  --gap-tight: 10px;
+  --pad-inner: 16px;
+  --section-gap-mobile: 72px;
+  --section-gap-desktop: 140px;
+
+  --motion-premium: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-micro: 100ms;
+  --dur-press: 150ms;
+  --dur-hover: 90ms;
+  --dur-card: 280ms;
+  --dur-modal: 380ms;
+  --dur-hero: 900ms;
+  --dur-ambient: 12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-card: 140ms;
+    --dur-hero: 450ms;
+    --dur-ambient: 0.01ms;
+  }
+}

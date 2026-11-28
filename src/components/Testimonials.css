@@ -1,0 +1,45 @@
+.voices__row {
+  margin-top: 40px;
+  display: grid;
+  gap: var(--gap-tight);
+}
+
+@media (min-width: 800px) {
+  .voices__row {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+  }
+
+  .voices__quote:last-child {
+    margin-top: 48px;
+  }
+}
+
+.voices__quote {
+  margin: 0;
+  padding: var(--pad-inner);
+  border: 1px solid var(--text-primary);
+  transition: border-color 0.2s var(--motion-premium),
+    background 0.35s var(--motion-premium);
+}
+
+.voices__quote:hover {
+  background: rgba(250, 252, 247, 0.04);
+}
+
+.voices__quote p {
+  margin: 0;
+}
+
+.voices__attr {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+.voices__role {
+  color: var(--text-primary);
+}

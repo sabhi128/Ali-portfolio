@@ -1,0 +1,171 @@
+/* Prevent horizontal scroll from decorative motion */
+@media (max-width: 380px) {
+  :root {
+    --gutter-mobile: 16px;
+    --section-gap-mobile: 56px;
+  }
+}
+
+/* Do not clip hero glyphs — contain page scroll only on the shell */
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.page-shell {
+  overflow-x: hidden;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.page-shell,
+.content-wrap,
+main {
+  min-width: 0;
+}
+
+/* --- Fluid display type (fits viewport, no clipped glyphs) --- */
+.display-h1 {
+  font-size: clamp(
+    1.75rem,
+    calc((100vw - 2 * var(--gutter-mobile) - 8px) / 6.2),
+    283px
+  );
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+}
+
+@media (min-width: 480px) {
+  .display-h1 {
+    font-size: clamp(2.5rem, 11vw, 283px);
+    line-height: 0.86;
+  }
+}
+
+@media (min-width: 768px) {
+  .display-h1 {
+    font-size: clamp(3rem, 12.5vw, 283px);
+    line-height: 0.84;
+  }
+}
+
+@media (min-width: 1200px) {
+  .display-h1 {
+    font-size: clamp(3.5rem, 18.4vw, 283px);
+    line-height: 0.82;
+    letter-spacing: -0.03em;
+  }
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 7.5vw, 72px);
+  line-height: 0.92;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: clamp(2.5rem, 4.6vw, 72px);
+    line-height: 0.9;
+  }
+}
+
+/* --- Hero meta on small screens --- */
+@media (max-width: 479px) {
+  .hero__meta {
+    font-size: 10px;
+    line-height: 1.55;
+    letter-spacing: 0.1em;
+  }
+
+  .hero__meta-sep {
+    display: none;
+  }
+
+  .hero__meta span {
+    display: block;
+  }
+}
+
+/* --- Nav compact --- */
+@media (max-width: 599px) {
+  .nav__links {
+    width: 100%;
+    gap: 10px 14px;
+  }
+
+  .nav__link {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .nav__lang {
+    width: 100%;
+  }
+}
+
+/* --- Work bento: all full-width on tablet-down --- */
+@media (max-width: 719px) {
+  .work__bento .work__tile--default,
+  .work__bento .work__tile--tall,
+  .work__bento .work__tile--wide {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+.work__live {
+  word-break: break-word;
+}
+
+/* --- Testimonials --- */
+@media (max-width: 799px) {
+  .voices__quote:last-child {
+    margin-top: 0;
+  }
+}
+
+/* --- Contact --- */
+@media (max-width: 479px) {
+  .contact__form {
+    max-width: 100%;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .pressable {
+    width: 100%;
+  }
+}
+
+/* --- Metrics --- */
+@media (max-width: 479px) {
+  .metrics__list {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .metrics__item {
+    border-left: none;
+    border-top: 1px solid rgba(250, 252, 247, 0.25);
+    padding-left: 0;
+    padding-top: 16px;
+  }
+}

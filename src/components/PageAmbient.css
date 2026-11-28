@@ -1,0 +1,35 @@
+.page-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.page-ambient__orb {
+  position: absolute;
+  border-radius: 0;
+  filter: blur(80px);
+}
+
+.page-ambient__orb--a {
+  width: 320px;
+  height: 320px;
+  top: 15%;
+  left: -8%;
+  background: rgba(211, 32, 45, 0.12);
+}
+
+.page-ambient__orb--b {
+  width: 280px;
+  height: 280px;
+  bottom: 10%;
+  right: -5%;
+  background: rgba(244, 212, 21, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-ambient {
+    display: none;
+  }
+}

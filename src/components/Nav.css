@@ -1,0 +1,114 @@
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-tight) 20px;
+  padding-block: 10px;
+  background: transparent;
+  transition: background 350ms var(--motion-premium),
+    border-color 350ms var(--motion-premium),
+    backdrop-filter 350ms var(--motion-premium);
+}
+
+.nav--scrolled {
+  background: rgba(20, 20, 21, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(250, 252, 247, 0.12);
+  margin-inline: calc(-1 * var(--gutter-mobile));
+  padding-inline: var(--gutter-mobile);
+}
+
+@media (min-width: 900px) {
+  .nav--scrolled {
+    margin-inline: calc(-1 * var(--gutter-desktop));
+    padding-inline: var(--gutter-desktop);
+  }
+}
+
+.nav__wordmark {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-right: auto;
+  transition: background-position 600ms var(--motion-premium);
+  background-size: 200% 100%;
+}
+
+.nav__wordmark:hover {
+  background-position: 100% 0;
+}
+
+.nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+  align-items: center;
+}
+
+.nav__link {
+  position: relative;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  padding-bottom: 2px;
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 0;
+  background: var(--accent-red);
+  transition: width var(--dur-hover) ease-out;
+}
+
+.nav__link:hover::after,
+.nav__link--active::after {
+  width: 100%;
+}
+
+.nav__link--active {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-red);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.nav__dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-left: 6px;
+  background: var(--accent-red);
+  vertical-align: middle;
+}
+
+.nav__lang {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nav__lang-active {
+  color: var(--text-primary);
+}
+
+.nav__lang-sep,
+.nav__lang-muted {
+  color: var(--text-muted);
+}
+
+.nav__lang-sep {
+  margin-inline: 4px;
+}
+
+@media (max-width: 720px) {
+  .nav__wordmark {
+    width: 100%;
+  }
+}

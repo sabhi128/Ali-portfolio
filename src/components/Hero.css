@@ -1,0 +1,140 @@
+.hero {
+  position: relative;
+  overflow: visible;
+  padding-bottom: 24px;
+}
+
+.hero__copy {
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+  padding-inline-end: 8px;
+  box-sizing: border-box;
+}
+
+.hero__ambient {
+  position: absolute;
+  top: 10%;
+  right: -20%;
+  width: min(60vw, 520px);
+  height: min(60vw, 520px);
+  border: 1px solid rgba(250, 252, 247, 0.08);
+  pointer-events: none;
+  transform: rotate(12deg);
+}
+
+@media (max-width: 640px) {
+  .hero__ambient {
+    display: none;
+  }
+}
+
+.hero__ambient::after {
+  content: "";
+  position: absolute;
+  inset: 24px;
+  border: 1px solid rgba(211, 32, 45, 0.15);
+}
+
+.hero__wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+  max-width: 100%;
+}
+
+.hero__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .hero__layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(200px, 0.45fr);
+  }
+}
+
+.hero__title {
+  max-width: 100%;
+}
+
+.hero__line--offset {
+  margin-left: clamp(0px, 6vw, 100px);
+  max-width: 100%;
+}
+
+@media (min-width: 900px) {
+  .hero__line--offset {
+    margin-left: clamp(0px, 10vw, 140px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero__line--offset {
+    margin-left: clamp(0px, 4vw, 48px);
+  }
+}
+
+.hero__line--wire {
+  margin-block: -0.02em;
+}
+
+.hero__meta {
+  margin: 0 0 20px;
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+
+.hero__meta-sep {
+  margin-inline: 8px;
+  color: var(--text-muted);
+}
+
+.hero__sub {
+  margin: 32px 0 0;
+  max-width: 42ch;
+  color: var(--text-muted);
+}
+
+.hero__portrait {
+  margin: 0 auto;
+  align-self: center;
+  transform: none;
+  max-width: min(280px, 85vw);
+}
+
+@media (min-width: 900px) {
+  .hero__portrait {
+    margin: 0;
+    align-self: end;
+    transform: translate(6%, -4%) rotate(-2deg);
+    max-width: 280px;
+  }
+}
+
+.hero__portrait-img {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid var(--text-primary);
+  filter: grayscale(1) contrast(1.12);
+  background: var(--bg-page);
+}
+
+.hero__portrait {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__portrait,
+  .hero__portrait-img {
+    transition: none;
+  }
+}
