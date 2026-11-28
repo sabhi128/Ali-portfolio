@@ -49,74 +49,107 @@ main {
   max-width: 100%;
 }
 
-/* --- Hero display type (oversized editorial scale) --- */
+/* --- Hero display type: scales to headline column (stacked mobile / split tablet+) --- */
 .display-h1 {
-  font-size: clamp(2.65rem, 12vw, 283px);
-  line-height: 0.82;
-  letter-spacing: -0.03em;
+  line-height: 0.84;
+  letter-spacing: -0.025em;
   width: 100%;
   max-width: 100%;
   overflow: visible;
 }
 
 .hero .display-h1 {
-  text-wrap: balance;
+  font-size: clamp(
+    1.7rem,
+    calc((100cqw - 8px) / 6.4),
+    283px
+  );
+  line-height: 0.86;
+  letter-spacing: -0.02em;
 }
 
-@media (min-width: 768px) {
-  .display-h1 {
-    font-size: clamp(3.5rem, 15vw, 283px);
-  }
+.hero__title--live .hero__line--wide {
+  font-size: min(1em, calc((100cqw - 8px) / 6.4));
 }
 
-@media (min-width: 1200px) {
-  .display-h1 {
-    font-size: clamp(3.5rem, 18.4vw, 283px);
-  }
-}
-
-@media (max-width: 480px) {
-  .display-h1 {
+/* Mobile split column: smaller type so lines sit beside portrait */
+@container hero-copy (max-width: 260px) {
+  .hero .display-h1 {
     font-size: clamp(
-      2.05rem,
-      calc((100vw - 2 * var(--gutter-mobile) - 56px) / 6.55),
-      3rem
+      1.25rem,
+      calc((100cqw - 4px) / 4.85),
+      2.35rem
     );
-    line-height: 0.86;
+    line-height: 0.9;
     letter-spacing: -0.015em;
   }
 
   .hero__title--live .hero__line--wide {
-    font-size: min(
-      1em,
-      calc((100vw - 2 * var(--gutter-mobile) - 56px) / 6.55)
-    );
+    font-size: min(1em, calc((100cqw - 4px) / 5.15));
   }
 }
 
-@media (max-width: 360px) {
-  .display-h1 {
+@container hero-copy (max-width: 200px) {
+  .hero .display-h1 {
+    font-size: clamp(
+      1.15rem,
+      calc((100cqw - 2px) / 4.65),
+      2rem
+    );
+    line-height: 0.92;
+  }
+
+  .hero__title--live .hero__line--wide {
+    font-size: min(1em, calc((100cqw - 2px) / 4.95));
+  }
+}
+
+@supports not (container-type: inline-size) {
+  .hero .display-h1 {
     font-size: clamp(
       1.85rem,
-      calc((100vw - 2 * var(--gutter-mobile) - 52px) / 6.75),
-      2.65rem
+      calc((100vw - 2 * var(--gutter-mobile) - 32px) / 6.4),
+      283px
     );
   }
 
   .hero__title--live .hero__line--wide {
     font-size: min(
       1em,
-      calc((100vw - 2 * var(--gutter-mobile) - 52px) / 6.75)
+      calc((100vw - 2 * var(--gutter-mobile) - 32px) / 6.4)
     );
   }
 }
 
-@media (max-width: 899px) {
-  .hero__title--live .hero__line--wide {
-    font-size: min(
-      1em,
-      calc((100vw - 2 * var(--gutter-mobile) - 48px) / 6.35)
+@container hero-copy (min-width: 480px) {
+  .hero .display-h1 {
+    font-size: clamp(
+      2.1rem,
+      calc((100cqw - 16px) / 5.9),
+      283px
     );
+    line-height: 0.84;
+    letter-spacing: -0.025em;
+  }
+
+  .hero__title--live .hero__line--wide {
+    font-size: min(1em, calc((100cqw - 16px) / 5.9));
+  }
+}
+
+@container hero-copy (min-width: 720px) {
+  .hero .display-h1 {
+    font-size: clamp(
+      2.5rem,
+      calc((100cqw - 24px) / 5.5),
+      283px
+    );
+    line-height: 0.82;
+    letter-spacing: -0.03em;
+  }
+
+  .hero__title--live .hero__line--wide {
+    font-size: min(1em, calc((100cqw - 24px) / 5.5));
   }
 }
 
@@ -155,37 +188,7 @@ main {
   }
 }
 
-/* --- Nav compact & scroll on phone --- */
-@media (max-width: 899px) {
-  .nav {
-    row-gap: 12px;
-  }
-
-  .nav__links {
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
-    gap: 14px 18px;
-    padding-bottom: 6px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .nav__links::-webkit-scrollbar {
-    display: none;
-  }
-
-  .nav__link {
-    flex-shrink: 0;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-  }
-
-  .nav__lang {
-    width: 100%;
-  }
-}
+/* --- Nav: menu button on phones (see Nav.css) --- */
 
 /* --- Work bento --- */
 @media (max-width: 719px) {
@@ -238,8 +241,28 @@ main {
   }
 }
 
-/* --- Metrics --- */
+
+/* --- Signal field --- */
+@media (max-width: 767px) {
+  .signal-field {
+    margin-top: 32px;
+    min-height: 0;
+    padding: 12px;
+  }
+}
+
 @media (max-width: 479px) {
+  .signal-field__label {
+    font-size: 1rem;
+  }
+
+  .signal-field__tick {
+    padding: 10px;
+  }
+}
+
+/* --- Metrics: single column on small phones --- */
+@media (max-width: 599px) {
   .metrics__list {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -251,12 +274,32 @@ main {
     padding-left: 0;
     padding-top: 16px;
   }
+
+  .metrics__item:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
 }
 
-/* --- Signal field --- */
+/* --- Experience lists on narrow screens --- */
 @media (max-width: 479px) {
-  .signal-field__label {
-    font-size: 1rem;
+  .experience__projects,
+  .experience__meta-row {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 359px) {
+  .nav__wordmark {
+    font-size: 12px;
+  }
+
+  .nav__menu {
+    padding: 8px 10px;
+  }
+
+  .nav__menu-label {
+    display: none;
   }
 }
 

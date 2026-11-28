@@ -59,30 +59,34 @@ export function Hero() {
       <motion.div className="hero__headline-block" style={{ y: copyY }}>
         <div className="hero__stage">
           <div className="hero__headline-col">
+            <motion.figure
+              className="hero__portrait"
+              style={{ y: portraitY }}
+              initial={{ opacity: 0, scale: 0.94, rotate: -6 }}
+              animate={{ opacity: 1, scale: 1, rotate: -2 }}
+              transition={{ delay: 0.45, duration: DURATION.hero, ease: EASE_ENTER }}
+              whileHover={
+                reduced
+                  ? undefined
+                  : {
+                      scale: 1.02,
+                      rotate: 0,
+                      transition: { duration: 0.35, ease: EASE_PREMIUM },
+                    }
+              }
+            >
+              <motion.img
+                src={portrait}
+                alt="Muhammad Ali, Full Stack Developer and UX Engineer"
+                width={320}
+                height={400}
+                className="hero__portrait-img"
+                whileHover={reduced ? undefined : { scale: 1.03 }}
+                transition={{ duration: 0.45, ease: EASE_PREMIUM }}
+              />
+            </motion.figure>
             <HeroHeadline />
           </div>
-          <motion.figure
-            className="hero__portrait"
-            style={{ y: portraitY }}
-            initial={{ opacity: 0, scale: 0.94, rotate: -6 }}
-            animate={{ opacity: 1, scale: 1, rotate: -2 }}
-            transition={{ delay: 0.45, duration: DURATION.hero, ease: EASE_ENTER }}
-            whileHover={
-              reduced
-                ? undefined
-                : { scale: 1.02, rotate: 0, transition: { duration: 0.35, ease: EASE_PREMIUM } }
-            }
-          >
-            <motion.img
-              src={portrait}
-              alt="Muhammad Ali, Full Stack Developer and UX Engineer"
-              width={320}
-              height={400}
-              className="hero__portrait-img"
-              whileHover={reduced ? undefined : { scale: 1.03 }}
-              transition={{ duration: 0.45, ease: EASE_PREMIUM }}
-            />
-          </motion.figure>
         </div>
         <motion.p
           className="hero__sub body-long"

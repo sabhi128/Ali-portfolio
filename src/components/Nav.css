@@ -23,6 +23,19 @@
     margin-inline: calc(-1 * var(--gutter-desktop));
     padding-inline: var(--gutter-desktop);
   }
+
+  .nav__panel {
+    flex: 1;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px 24px;
+  }
+
+  .nav__links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
 }
 
 .nav__wordmark {
@@ -37,6 +50,71 @@
 
 .nav__wordmark:hover {
   background-position: 100% 0;
+}
+
+.nav__menu {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-left: auto;
+  border: 1px solid var(--text-primary);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: background var(--dur-hover) var(--motion-premium),
+    border-color var(--dur-hover) ease-out,
+    color var(--dur-hover) ease-out;
+}
+
+.nav__menu:hover {
+  border-color: var(--accent-red);
+  color: var(--accent-yellow);
+}
+
+.nav__menu-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 18px;
+  height: 14px;
+}
+
+.nav__menu-bars span {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transition: transform 0.25s var(--motion-premium), opacity 0.2s ease;
+  transform-origin: center;
+}
+
+.nav__menu--open .nav__menu-bars span:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.nav__menu--open .nav__menu-bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav__menu--open .nav__menu-bars span:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+.nav__panel {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-tight) 20px;
+}
+
+.nav__backdrop {
+  display: none;
 }
 
 .nav__links {
@@ -107,8 +185,109 @@
   margin-inline: 4px;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 899px) {
+  .nav {
+    flex-wrap: nowrap;
+    gap: 12px;
+    row-gap: 0;
+  }
+
   .nav__wordmark {
+    width: auto;
+    margin-right: 0;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nav__menu {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .nav__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: rgba(10, 10, 10, 0.72);
+    cursor: pointer;
+  }
+
+  .nav__panel {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: calc(56px + env(safe-area-inset-top, 0px)) var(--gutter-mobile)
+      calc(24px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg-page);
+    border: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.35s var(--motion-premium), opacity 0.25s ease,
+      visibility 0.35s;
+    pointer-events: none;
+  }
+
+  .nav__panel--open {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    border-left: 1px solid var(--text-primary);
+    box-shadow: -24px 0 48px rgba(0, 0, 0, 0.45);
+    max-width: min(100%, 360px);
+    margin-left: auto;
+  }
+
+  .nav__links {
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: nowrap;
     width: 100%;
+    gap: 0;
+    overflow: visible;
+    padding: 0;
+    margin: 0 0 32px;
+  }
+
+  .nav__link {
+    width: 100%;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+    letter-spacing: -0.02em;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(250, 252, 247, 0.2);
+  }
+
+  .nav__link::after {
+    display: none;
+  }
+
+  .nav__lang {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(250, 252, 247, 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__panel {
+    transition-duration: 0.01ms;
+  }
+
+  .nav__menu-bars span {
+    transition-duration: 0.01ms;
   }
 }
