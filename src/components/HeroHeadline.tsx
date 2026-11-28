@@ -2,7 +2,6 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { portfolioContent } from "../content/portfolioContent";
 import { HeroAnimatedLine } from "./HeroAnimatedLine";
-import { useFitHeroTitle } from "../hooks/useFitHeroTitle";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { stagger } from "../motion/presets";
@@ -11,9 +10,8 @@ import "./HeroHeadline.css";
 export function HeroHeadline() {
   const { hero } = portfolioContent;
   const reduced = useReducedMotion();
-  const isNarrow = useMediaQuery("(max-width: 640px)");
+  const isNarrow = useMediaQuery("(max-width: 900px)");
   const ref = useRef<HTMLHeadingElement>(null);
-  useFitHeroTitle(ref);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -56,6 +54,7 @@ export function HeroHeadline() {
       {hero.lines.map((line, index) => {
         const lineClass = [
           "hero__line",
+          line.text.length >= 6 ? "hero__line--wide" : "",
           line.wireframe ? "hero__line--wire" : "",
           line.offset === "soft" ? "hero__line--nudge" : "",
           line.offset === "strong" ? "hero__line--offset" : "",

@@ -33,6 +33,20 @@ export type Testimonial = {
 
 export type ExternalLink = { label: string; href: string };
 
+export type ExperienceRole = {
+  id: string;
+  company: string;
+  title: string;
+  employment: string;
+  dates: string;
+  duration: string;
+  location: string;
+  summary: string;
+  projects?: string[];
+  skills: string[];
+  current?: boolean;
+};
+
 export const portfolioContent = {
   wordmark: "MUHAMMAD ALI",
   portrait: "/images/ali-portrait.jpg",
@@ -45,6 +59,7 @@ export const portfolioContent = {
     { id: "about", label: "About", href: "#about" },
     { id: "process", label: "Process", href: "#process" },
     { id: "proof", label: "Proof", href: "#proof" },
+    { id: "experience", label: "Experience", href: "#experience" },
     { id: "voices", label: "Voices", href: "#voices" },
     { id: "contact", label: "Contact", href: "#contact" },
   ] satisfies NavItem[],
@@ -125,6 +140,111 @@ export const portfolioContent = {
         span: "default",
       },
     ] satisfies WorkItem[],
+  },
+
+  experience: {
+    eyebrow: "CAREER",
+    sectionTitle: "Experience",
+    roles: [
+      {
+        id: "spadasoft",
+        company: "Spadasoft",
+        title: "Full Stack Developer",
+        employment: "Full-time",
+        dates: "Nov 2023 – Present",
+        duration: "3 yrs 1 mo",
+        location: "United Kingdom · Remote",
+        summary:
+          "Ship full stack software with an AI-forward product team — interface work, APIs, and deployment on live products.",
+        skills: ["Software development", "Artificial intelligence", "Full stack", "Remote delivery"],
+        current: true,
+      },
+      {
+        id: "freelance",
+        company: "Muhammad Ali · uxui",
+        title: "Experienced Freelancer",
+        employment: "Self-employed",
+        dates: "Jun 2018 – Present",
+        duration: "8 yrs 6 mos",
+        location: "Manchester, United Kingdom",
+        summary:
+          "End-to-end UX/UI, front end, WordPress, Google Business Profile, and Google Ads for clients who need design and build in one handoff.",
+        projects: [
+          "TFL · Same-day courier website",
+          "SAC · Premium auto-care WordPress site",
+          "CRental · Car rental mobile app",
+          "Cloffy · Social clothing commerce app",
+        ],
+        skills: ["UX/UI", "WordPress", "Google Ads", "Project management"],
+        current: true,
+      },
+      {
+        id: "datatheta",
+        company: "DataTheta",
+        title: "Full Stack Engineer",
+        employment: "Part-time",
+        dates: "Apr 2021 – Oct 2023",
+        duration: "2 yrs 7 mos",
+        location: "United Kingdom · Remote",
+        summary:
+          "Built and maintained MEAN-stack features and infrastructure for distributed product work.",
+        skills: ["MEAN stack", "Software infrastructure", "APIs"],
+      },
+      {
+        id: "rezaid",
+        company: "Rezaid Global",
+        title: "UX/UI Designer",
+        employment: "Full-time",
+        dates: "Sep 2022 – Mar 2023",
+        duration: "7 mos",
+        location: "Manchester, United Kingdom",
+        summary:
+          "Rebuilt most of the company site, shipped a design system that cut delivery time, and owned flows for web and mobile stakeholders.",
+        projects: [
+          "Rezaid Film Management · production agency system",
+          "Syria Relief · earthquake response site",
+          "Holy Land Dates · e-commerce storefront",
+        ],
+        skills: ["Wireframing", "Design systems", "Team collaboration"],
+      },
+      {
+        id: "thinkgeniux-design",
+        company: "ThinkGeniux",
+        title: "UX/UI Designer",
+        employment: "Full-time",
+        dates: "Jan 2022 – Aug 2022",
+        duration: "8 mos",
+        location: "Lahore, Pakistan",
+        summary:
+          "Cut 35% of noise from user flows, shipped Figma prototypes, and paired daily with developers on handoff.",
+        projects: ["Ejoyy · home services", "Remotejob · remote hiring", "Foodbakery · food delivery"],
+        skills: ["Figma", "Prototyping", "Flow design"],
+      },
+      {
+        id: "thinkgeniux-fe",
+        company: "ThinkGeniux",
+        title: "Frontend Web Developer",
+        employment: "Internship",
+        dates: "Dec 2018 – Apr 2019",
+        duration: "5 mos",
+        location: "Lahore, Pakistan",
+        summary:
+          "Improved UI implementation and site performance while learning agile delivery on client builds.",
+        skills: ["Bootstrap", "Front end", "Agile"],
+      },
+      {
+        id: "soothmedia",
+        company: "Soothmedia Technologies",
+        title: "Researcher",
+        employment: "Full-time",
+        dates: "2013 – 2015",
+        duration: "2 yrs",
+        location: "Rahim Yar Khan, Pakistan",
+        summary:
+          "Market and competitor research for access-control and biometrics software; gathered requirements and fed strategy recommendations.",
+        skills: ["Market research", "Requirements", "Teamwork"],
+      },
+    ] satisfies ExperienceRole[],
   },
 
   metrics: [

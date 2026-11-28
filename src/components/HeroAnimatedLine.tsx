@@ -10,12 +10,12 @@ const lineRevealTall = {
   hidden: {
     opacity: 0,
     y: 96,
-    clipPath: "inset(100% 0 0 0)",
+    clipPath: "inset(100% 0% 0% 0%)",
   },
   show: {
     opacity: 1,
     y: 0,
-    clipPath: "inset(0% 0% 0% 0%)",
+    clipPath: "none",
     transition: { duration: DURATION.hero, ease: EASE_ENTER },
   },
 };

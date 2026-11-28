@@ -1,27 +1,16 @@
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
 import { portfolioContent } from "../content/portfolioContent";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { DURATION, EASE_ENTER } from "../motion/presets";
+import { AnimateMetric } from "./AnimateMetric";
+import { DURATION, EASE_ENTER, EASE_EXIT } from "../motion/presets";
 import "./MetricsStrip.css";
 
 export function MetricsStrip() {
   const { metrics } = portfolioContent;
   const { ref, visible, direction } = useScrollReveal<HTMLElement>(0.15);
   const reduced = useReducedMotion();
-  const [revealed, setRevealed] = useState(false);
-  const wasVisible = useRef(false);
   const enterY = direction === "down" ? 28 : -20;
-
-  useEffect(() => {
-    if (visible && !wasVisible.current) {
-      wasVisible.current = true;
-      setRevealed(true);
-    }
-  }, [visible]);
-
-  const show = revealed;
 
   return (
     <section
@@ -33,14 +22,14 @@ export function MetricsStrip() {
       <motion.hr
         className="divider"
         initial={false}
-        animate={{ scaleX: show ? 1 : 0 }}
+        animate={{ scaleX: visible ? 1 : 0 }}
         transition={{ duration: DURATION.section, ease: EASE_ENTER }}
         style={{ transformOrigin: "left center" }}
       />
       <motion.ul
         className="metrics__list"
         initial="hidden"
-        animate={show ? "show" : "hidden"}
+        animate={visible ? "show" : "hidden"}
         variants={{
           show: { transition: { staggerChildren: 0.1, delayChildren: 0.12 } },
         }}
@@ -58,9 +47,10 @@ export function MetricsStrip() {
                 transition: { duration: DURATION.card, ease: EASE_ENTER },
               },
             }}
+            transition={{ duration: DURATION.exit, ease: EASE_EXIT }}
             whileHover={reduced ? undefined : { x: 6 }}
           >
-            <span className="metrics__value section-title">{m.value}</span>
+            <AnimateMetric value={m.value} active={visible} />
             <span className="metrics__label body-micro">{m.label}</span>
           </motion.li>
         ))}
@@ -68,8 +58,8 @@ export function MetricsStrip() {
       <motion.hr
         className="divider"
         initial={false}
-        animate={{ scaleX: show ? 1 : 0 }}
-        transition={{ delay: 0.15, duration: DURATION.section, ease: EASE_ENTER }}
+        animate={{ scaleX: visible ? 1 : 0 }}
+        transition={{ delay: visible ? 0.15 : 0, duration: DURATION.section, ease: EASE_ENTER }}
         style={{ transformOrigin: "right center" }}
       />
     </section>

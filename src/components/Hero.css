@@ -4,11 +4,11 @@
   padding-bottom: 24px;
 }
 
-.hero__copy {
-  min-width: 0;
+.hero__headline-block {
+  width: 100%;
   max-width: 100%;
   overflow: visible;
-  padding-inline-end: 8px;
+  padding-inline-end: clamp(20px, 4vw, 56px);
   box-sizing: border-box;
 }
 
@@ -45,43 +45,24 @@
   max-width: 100%;
 }
 
-.hero__layout {
+.hero__stage {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(108px, 34vw);
+  gap: clamp(12px, 2.5vw, 40px);
   align-items: start;
+  width: 100%;
+}
+
+.hero__headline-col {
   min-width: 0;
+  overflow: visible;
 }
 
 @media (min-width: 900px) {
-  .hero__layout {
-    grid-template-columns: minmax(0, 1.1fr) minmax(200px, 0.45fr);
+  .hero__stage {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, min(300px, 26vw));
+    gap: clamp(20px, 3.5vw, 56px);
   }
-}
-
-.hero__title {
-  max-width: 100%;
-}
-
-.hero__line--offset {
-  margin-left: clamp(0px, 6vw, 100px);
-  max-width: 100%;
-}
-
-@media (min-width: 900px) {
-  .hero__line--offset {
-    margin-left: clamp(0px, 10vw, 140px);
-  }
-}
-
-@media (max-width: 1100px) {
-  .hero__line--offset {
-    margin-left: clamp(0px, 4vw, 48px);
-  }
-}
-
-.hero__line--wire {
-  margin-block: -0.02em;
 }
 
 .hero__meta {
@@ -97,23 +78,34 @@
 
 .hero__sub {
   margin: 32px 0 0;
-  max-width: 42ch;
+  max-width: min(42ch, 100%);
   color: var(--text-muted);
 }
 
 .hero__portrait {
-  margin: 0 auto;
-  align-self: center;
-  transform: none;
-  max-width: min(280px, 85vw);
+  margin: 0;
+  justify-self: end;
+  align-self: start;
+  width: 100%;
+  max-width: min(300px, 34vw);
+  overflow: hidden;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 600px) {
   .hero__portrait {
-    margin: 0;
-    align-self: end;
-    transform: translate(6%, -4%) rotate(-2deg);
-    max-width: 280px;
+    max-width: min(300px, 26vw);
+    transform: translate(0, 2%) rotate(-2deg);
+  }
+}
+
+@media (max-width: 479px) {
+  .hero__stage {
+    grid-template-columns: minmax(0, 1fr) minmax(96px, 30vw);
+    gap: 10px;
+  }
+
+  .hero__portrait {
+    max-width: 30vw;
   }
 }
 
@@ -126,10 +118,6 @@
   border: 1px solid var(--text-primary);
   filter: grayscale(1) contrast(1.12);
   background: var(--bg-page);
-}
-
-.hero__portrait {
-  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

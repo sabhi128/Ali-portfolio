@@ -1,14 +1,20 @@
 .hero__line {
   display: block;
-  width: 100%;
+  width: max-content;
   max-width: none;
   overflow: visible;
+  padding-inline-end: 0.22em;
+  box-sizing: content-box;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.hero__line--wide {
+  padding-inline-end: 0.28em;
 }
 
 .hero__line--nudge {
   margin-left: clamp(0px, 5vw, 72px);
-  width: auto;
-  max-width: 100%;
 }
 
 @media (min-width: 768px) {
@@ -17,22 +23,35 @@
   }
 }
 
+@media (max-width: 480px) {
+  .hero__line--nudge,
+  .hero__line--offset {
+    margin-left: 0;
+  }
+}
+
 .hero__line--offset {
-  width: auto;
-  max-width: 100%;
+  margin-left: clamp(0px, 6vw, 100px);
+}
+
+@media (min-width: 900px) {
+  .hero__line--offset {
+    margin-left: clamp(0px, 10vw, 140px);
+  }
 }
 
 .hero__line--wire {
   position: relative;
-  width: fit-content;
-  max-width: 100%;
+  width: max-content;
+  max-width: none;
   box-sizing: content-box;
-  padding-right: clamp(16px, 12vw, 96px);
-  padding-bottom: clamp(10px, 8vw, 56px);
+  padding-right: clamp(20px, 6vw, 64px);
+  padding-bottom: clamp(10px, 6vw, 48px);
 }
 
 .hero__line--wire .wire-word {
   font-size: inherit;
+  max-width: none;
 }
 
 .hero__title--live {
@@ -41,7 +60,7 @@
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  padding-inline-end: 0.05em;
+  padding-inline-end: clamp(16px, 3vw, 48px);
 }
 
 .hero__title-sheen {

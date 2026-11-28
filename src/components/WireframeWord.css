@@ -42,9 +42,11 @@
   position: relative;
   z-index: 1;
   display: block;
-  width: fit-content;
+  width: max-content;
   max-width: none;
   color: var(--text-primary);
+  padding-inline-end: 0.2em;
+  box-sizing: content-box;
 }
 
 @media (max-width: 640px) {
